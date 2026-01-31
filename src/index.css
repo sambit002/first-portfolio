@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;600;700&display=swap');
+
+
+:root{
+  --bg: #0b0b0b; /* deep black */
+  --paper: #0f0f0f; /* card paper */
+  --text: #f5f5f4; /* soft white */
+  --muted: #bfc2be; /* muted grey */
+  --sepia: #f3efe6; /* vintage off-white */
+  --spotify: #1DB954;
+}
+
+html, body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+h1,h2,h3,h4,h5 { font-family: 'Playfair Display', serif; color: var(--text); }
+.muted { color: var(--muted); }
+.sepia { color: var(--sepia); }
+
+/* Hero image placeholder styling */
+.profile-ring {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 9999px;
+  padding: 12px;
+}
+
+/* Project card lift */
+.project-card { transition: transform .18s ease, box-shadow .18s ease; background: var(--paper); border: 1px solid rgba(255,255,255,0.04); }
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.6); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 560ms cubic-bezier(.2,.9,.2,1) both; }
+
+/* --- Pixel-match refinements --- */
+.site-container { max-width: 1100px; margin-left: auto; margin-right: auto; }
+
+/* Hero blob */
+.hero-wrap { position: relative; overflow: visible; }
+.hero-blob { position: absolute; right: -6rem; top: -4rem; width: 520px; height: 520px; pointer-events: none; opacity: .12; }
+
+.hero-heading { font-size: 3.4rem; line-height: 1; }
+@media(min-width:768px){ .hero-heading { font-size: 4.5rem; } }
+
+/* Profile circle */
+.profile-photo { width: 220px; height: 220px; border-radius: 9999px; overflow: hidden; box-shadow: 0 10px 30px rgba(2,6,23,0.08); border: 6px solid rgba(255,255,255,0.85); }
+
+/* Subtle muted text */
+.muted { color: var(--muted); }
+
+/* Nav styling to sit over hero */
+.nav-ghost { position: absolute; left: 0; right: 0; top: 0; }
+
+/* Grain overlay for vintage texture */
+.grain { pointer-events: none; position: fixed; inset: 0; z-index: 60; opacity: .06; mix-blend-mode: overlay; background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px); background-size: 3px 3px; }
+
+/* Section headings decorative rule */
+.section-title { display:flex; align-items:center; gap:1rem }
+.section-title:before { content: ''; height:1px; background: rgba(255,255,255,0.06); flex:1 }
+.section-title h2 { margin:0; }
+
+/* Buttons */
+.btn-ghost { border:1px solid rgba(255,255,255,0.08); color:var(--text); background:transparent; }
+.btn-solid { background:var(--spotify); color:var(--bg); }
+
+/* Accent utilities */
+.accent { color: var(--spotify); }
+.accent-bg { background: var(--spotify); }
+.tag-accent { border:1px solid rgba(29,185,84,0.12); color:var(--spotify); }
+.spotify-fill { background: var(--spotify); }
+
+/* Glow effects using spotify green */
+.glow-effect { transition: box-shadow .18s ease, transform .12s ease, border-color .12s ease; }
+.glow-effect:hover, .glow-effect:focus {
+  box-shadow: 0 6px 28px rgba(29,185,84,0.14), 0 0 10px rgba(29,185,84,0.06) inset;
+  transform: translateY(-2px);
+  border-color: rgba(29,185,84,0.2);
+}
+
+/* Link hover subtle glow */
+a { color: var(--sepia); transition: color .12s ease, text-shadow .12s ease; }
+a:hover, a:focus { color: var(--spotify); text-shadow: 0 0 8px rgba(29,185,84,0.08); }
+
+/* Nav link glow */
+.nav-ghost a { transition: color .12s ease, text-shadow .12s ease; }
+.nav-ghost a:hover { color: var(--spotify); text-shadow: 0 0 10px rgba(29,185,84,0.06); }
+
+/* Project card accent shadow on hover */
+.project-card:hover { box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 30px rgba(29,185,84,0.04); }
+
+
+/* Gallery & press tweaks */
+.gallery-grid img { width: 100%; height: 100%; object-fit: cover; }
+.press-quote { background: linear-gradient(180deg,#fff,#f9fafb); padding:1rem; border-radius:8px; }
+
+
+
+
